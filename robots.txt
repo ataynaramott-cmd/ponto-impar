@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pontoimpar.com.br/sitemap.xml
