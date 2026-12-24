@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/BODkTXYw3drichwm5HZGnoJuiPYNXOCOrPnrXVIwlI=' 'sha256-TOVbl5p5FS5ds93BX4IVnkrBpDAZqDdzyp5H4B9VXDk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://jktwjtuirqdhtykmbcfs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-L0zhu4HDkA5qjToMZSNexKnxR/RxJc0a+1Ww4cEjl0Q=' 'sha256-TOVbl5p5FS5ds93BX4IVnkrBpDAZqDdzyp5H4B9VXDk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://jktwjtuirqdhtykmbcfs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ponto Ímpar Creative | Tráfego pago para restaurantes e delivery</title>
@@ -430,6 +430,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
           <fieldset class="fs on" data-s="1"><legend>Quem é você e qual o seu negócio?</legend>
             <label class="f"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" maxlength="80"></label>
             <label class="f"><span>Nome do negócio</span><input type="text" name="negocio" maxlength="80"></label>
+            <label class="f"><span>@ do Instagram do negócio (se tiver)</span><input type="text" name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="@seunegocio"></label>
           </fieldset>
           <fieldset class="fs" data-s="2"><legend>Onde você vende hoje?</legend>
             <div class="chips">
@@ -793,7 +794,8 @@ function vals(n){return [].map.call(f.querySelectorAll('[name='+n+']:checked'),f
 async function send(){
  if(busy)return;busy=true;nx.disabled=true;nx.textContent='Enviando...';
  var id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
- var lead={nome:f.elements.nome.value.trim(),negocio:f.elements.negocio.value.trim(),canais:vals('canais'),servicos:vals('servicos'),pedidos:vals('pedidos')[0]||'',telefone:f.elements.telefone.value.trim(),aceite:true,origem:'site',criadoEm:new Date().toISOString()};
+ var ig=f.elements.instagram.value.trim().replace(/^.*instagram\.com\//i,'').replace(/[?\/].*$/,'').replace(/[@\s]/g,'');if(ig)ig='@'+ig;
+ var lead={pergunta:ig?'Instagram':null,resposta:ig||null,nome:f.elements.nome.value.trim(),negocio:f.elements.negocio.value.trim(),canais:vals('canais'),servicos:vals('servicos'),pedidos:vals('pedidos')[0]||'',telefone:f.elements.telefone.value.trim(),aceite:true,origem:'site',criadoEm:new Date().toISOString()};
  try{
   if(f.elements.site.value)throw new Error('spam');
   await piSave(lead,id,db);
