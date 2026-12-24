@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/BODkTXYw3drichwm5HZGnoJuiPYNXOCOrPnrXVIwlI=' 'sha256-qzarnFojJvsCBkzu62/d8nO4COYZbCUWx26tijViycc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://jktwjtuirqdhtykmbcfs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/BODkTXYw3drichwm5HZGnoJuiPYNXOCOrPnrXVIwlI=' 'sha256-TOVbl5p5FS5ds93BX4IVnkrBpDAZqDdzyp5H4B9VXDk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://jktwjtuirqdhtykmbcfs.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ponto Ímpar Creative | Tráfego pago para restaurantes e delivery</title>
@@ -925,6 +925,7 @@ draw('food');
       <label class="f"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" maxlength="80"></label>
       <label class="f"><span>Nome do negócio</span><input type="text" name="negocio" maxlength="80"></label>
       <label class="f"><span>Telefone com DDD</span><input type="tel" name="telefone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(00) 00000-0000"></label>
+      <label class="f"><span>@ do Instagram do negócio (se tiver)</span><input type="text" name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="@seunegocio"></label>
       <p class="wql">O que você procura?</p><div class="chips"><label class="chip"><input type="radio" name="servico" value="Tráfego pago"><b>Tráfego pago</b></label><label class="chip"><input type="radio" name="servico" value="Criativos"><b>Criativos</b></label><label class="chip"><input type="radio" name="servico" value="Site"><b>Site</b></label><label class="chip"><input type="radio" name="servico" value="Cardápio digital"><b>Cardápio digital</b></label><label class="chip"><input type="radio" name="servico" value="Ainda não sei"><b>Ainda não sei</b></label></div>
       <p class="wql">Quantas vendas por mês, mais ou menos?</p><div class="chips"><label class="chip"><input type="radio" name="pedidos" value="Até 30"><b>Até 30</b></label><label class="chip"><input type="radio" name="pedidos" value="31 a 100"><b>31 a 100</b></label><label class="chip"><input type="radio" name="pedidos" value="101 a 300"><b>101 a 300</b></label><label class="chip"><input type="radio" name="pedidos" value="Mais de 300"><b>Mais de 300</b></label><label class="chip"><input type="radio" name="pedidos" value="Não sei"><b>Não sei</b></label></div>
       <label class="ok"><input type="checkbox" name="aceite"><span>Aceito que a Ponto Ímpar entre em contato comigo sobre este contato.</span></label>
@@ -958,9 +959,10 @@ f.addEventListener('submit',async function(e){
  err.textContent=msg;if(msg||f.elements.site.value)return;
  busy=true;bt.disabled=true;bt.textContent='Enviando...';
  var id='w'+Date.now().toString(36);
- try{await piSave({nome:v('nome'),negocio:v('negocio'),telefone:v('telefone'),servicos:[v('servico')],pedidos:v('pedidos'),aceite:true,origem:'whatsapp',criadoEm:new Date().toISOString()},id)}
+ var ig=v('instagram').replace(/^.*instagram\.com\//i,'').replace(/[?\/].*$/,'').replace(/[@\s]/g,'');if(ig)ig='@'+ig;
+ try{await piSave({nome:v('nome'),negocio:v('negocio'),telefone:v('telefone'),servicos:[v('servico')],pedidos:v('pedidos'),pergunta:ig?'Instagram':null,resposta:ig||null,aceite:true,origem:'whatsapp',criadoEm:new Date().toISOString()},id)}
  catch(x){}
- go.href='https://wa.me/5544997189990?text='+encodeURIComponent('Olá! Sou '+v('nome')+'. Meu negócio é '+v('negocio')+'. Procuro: '+v('servico')+'. Vendas por mês: '+v('pedidos')+'.');
+ go.href='https://wa.me/5544997189990?text='+encodeURIComponent('Olá! Sou '+v('nome')+'. Meu negócio é '+v('negocio')+(ig?' ('+ig+')':'')+'. Procuro: '+v('servico')+'. Vendas por mês: '+v('pedidos')+'.');
  ok=true;d.getElementById('wqflow').style.display='none';d.getElementById('wqdone').classList.add('on');
 });
 })();
